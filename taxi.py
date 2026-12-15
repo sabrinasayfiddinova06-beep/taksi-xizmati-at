@@ -1,5 +1,5 @@
 # taxi.py - Taksi xizmati AT
-TARIF_KM = 2000  # 1 km uchun tarif (so'm)
+TARIF_KM = 3000  # 1 km uchun tarif (so'm), kechki
 
 drivers = []   # haydovchilar: {"ism", "mashina"}
 rides = []     # buyurtmalar: {"yolovchi", "haydovchi", "km", "narx"}
