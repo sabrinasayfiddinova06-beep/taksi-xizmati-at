@@ -19,4 +19,6 @@ def add_driver(ism, mashina):
 
 
 if __name__ == "__main__":
+    add_driver("Aziz Karimov", "01 A 123 BC")
+    add_driver("Bobur Aliyev", "01 B 456 DE")
     list_drivers()
