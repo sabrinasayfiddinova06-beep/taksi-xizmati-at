@@ -1,5 +1,6 @@
 # taxi.py - Taksi xizmati AT
-TARIF_KM = 2500  # 1 km uchun tarif (so'm), kunduzgi
+TARIF_KM = 2500      # 1 km uchun asosiy (kunduzgi) tarif, so'm
+TARIF_KECHKI = 3000  # kechki tarif, so'm/km
 
 drivers = []   # haydovchilar: {"ism", "mashina"}
 rides = []     # buyurtmalar: {"yolovchi", "haydovchi", "km", "narx"}
@@ -18,10 +19,10 @@ def add_driver(ism, mashina):
     print(f"Haydovchi ro'yxatga olindi: {ism}")
 
 
-def order_ride(yolovchi, haydovchi, km):
+def order_ride(yolovchi, haydovchi, km, kechki=False):
     if km <= 0:
         raise ValueError("Masofa musbat bo'lishi kerak")
-    narx = km * TARIF_KM
+    narx = km * (TARIF_KECHKI if kechki else TARIF_KM)
     rides.append({"yolovchi": yolovchi, "haydovchi": haydovchi, "km": km, "narx": narx})
     print(f"Buyurtma: {yolovchi} -> {haydovchi}, {km} km, {narx:,.0f} so'm")
     return narx
