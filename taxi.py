@@ -11,5 +11,12 @@ def list_drivers():
         print(f"{i}. {d['ism']} - {d['mashina']}")
 
 
+def add_driver(ism, mashina):
+    if not ism or not mashina:
+        raise ValueError("Ism va mashina raqami bo'sh bo'lmasligi kerak")
+    drivers.append({"ism": ism, "mashina": mashina})
+    print(f"Haydovchi ro'yxatga olindi: {ism}")
+
+
 if __name__ == "__main__":
     list_drivers()
