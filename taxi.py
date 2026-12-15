@@ -18,6 +18,15 @@ def add_driver(ism, mashina):
     print(f"Haydovchi ro'yxatga olindi: {ism}")
 
 
+def order_ride(yolovchi, haydovchi, km):
+    if km <= 0:
+        raise ValueError("Masofa musbat bo'lishi kerak")
+    narx = km * TARIF_KM
+    rides.append({"yolovchi": yolovchi, "haydovchi": haydovchi, "km": km, "narx": narx})
+    print(f"Buyurtma: {yolovchi} -> {haydovchi}, {km} km, {narx:,.0f} so'm")
+    return narx
+
+
 if __name__ == "__main__":
     add_driver("Aziz Karimov", "01 A 123 BC")
     add_driver("Bobur Aliyev", "01 B 456 DE")
