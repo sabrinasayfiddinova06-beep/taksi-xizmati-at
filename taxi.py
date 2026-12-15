@@ -31,6 +31,16 @@ def total_income():
     return sum(r["narx"] for r in rides)
 
 
+def add_rating(haydovchi, ball):
+    ratings.append({"haydovchi": haydovchi, "ball": ball})
+    print(f"Baho: {haydovchi} - {ball}")
+
+
+def average_rating(haydovchi):
+    b = [r["ball"] for r in ratings if r["haydovchi"] == haydovchi]
+    return sum(b) / len(b) if b else 0
+
+
 if __name__ == "__main__":
     add_driver("Aziz Karimov", "01 A 123 BC")
     add_driver("Bobur Aliyev", "01 B 456 DE")
