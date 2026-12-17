@@ -33,6 +33,10 @@ def total_income():
 
 
 def add_rating(haydovchi, ball):
+    if not 1 <= ball <= 5:
+        raise ValueError("Ball 1 dan 5 gacha bo'lishi kerak")
+    if haydovchi not in [d["ism"] for d in drivers]:
+        raise ValueError("Bunday haydovchi ro'yxatda yo'q")
     ratings.append({"haydovchi": haydovchi, "ball": ball})
     print(f"Baho: {haydovchi} - {ball}")
 
@@ -49,3 +53,6 @@ if __name__ == "__main__":
     order_ride("Dilnoza", "Aziz Karimov", 12.5)
     order_ride("Sardor", "Bobur Aliyev", 7)
     print(f"Jami tushum: {total_income():,.0f} so'm")
+    add_rating("Aziz Karimov", 5)
+    add_rating("Aziz Karimov", 4)
+    print(f"O'rtacha reyting: {average_rating('Aziz Karimov'):.1f}")
